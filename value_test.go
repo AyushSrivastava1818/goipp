@@ -247,6 +247,17 @@ func TestValueEncode(t *testing.T) {
 		)
 	}
 
+	tests = append(tests,
+		testData{
+			v:   Time{time.Date(2025, 1, 1, 0, 0, 0, 0, time.FixedZone("BAD15", 15*3600))},
+			err: "Time UTC offset 15 hours out of range",
+		},
+		testData{
+			v:   Time{time.Date(2025, 1, 1, 0, 0, 0, 0, time.FixedZone("BAD300", 300*3600))},
+			err: "Time UTC offset 300 hours out of range",
+		},
+	)
+
 	for _, test := range tests {
 		data, err := test.v.encode()
 		if err == nil {

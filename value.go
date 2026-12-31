@@ -430,6 +430,10 @@ func (v Time) encode() ([]byte, error) {
 		zone = -zone
 		dir = '-'
 	}
+	hours := zone / 3600
+	if hours > 14 {
+		return nil, fmt.Errorf("Time UTC offset %d hours out of range", hours)
+	}
 
 	return []byte{
 		byte(year >> 8), byte(year),
@@ -440,7 +444,7 @@ func (v Time) encode() ([]byte, error) {
 		byte(v.Second()),
 		byte(v.Nanosecond() / 100000000),
 		dir,
-		byte(zone / 3600),
+		byte(hours),
 		byte((zone / 60) % 60),
 	}, nil
 }
